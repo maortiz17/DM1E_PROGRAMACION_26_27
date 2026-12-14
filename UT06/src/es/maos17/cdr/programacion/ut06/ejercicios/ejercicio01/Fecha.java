@@ -91,12 +91,11 @@ public class Fecha {
 			if (this.mes > 12) {
 				this.mes = 1;
 				this.anio++;
+				if (this.anio == 0) {
+					this.anio = 1;
+				}
 			}
 		}
-		if (this.anio == 0) {
-			this.anio = 1;
-		}
-		
 	}
 	
 	public boolean esMayorQue(Fecha f) {
