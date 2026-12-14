@@ -1,25 +1,27 @@
 package es.maos17.cdr.programacion.ut06.ejercicios.ejercicio14;
 
 import java.util.Arrays;
-import java.util.Random;
+import java.util.Locale;
+
+import net.datafaker.Faker;
 
 public class Programa {
 
+	private static final int CANTIDAD = 20;
+	
 	public static void main(String[] args) {
-		Random rnd = new Random();
-		int[] numeros = new int[10];
-		for (int i = 0; i < numeros.length; i++) {
-			numeros[i] = rnd.nextInt(20);
+		Faker faker = new Faker(Locale.of("es"));
+		String[] nombres = new String[CANTIDAD];
+		
+		for (int i = 0; i < nombres.length; i++) {
+			nombres[i] = faker.name().firstName() + " " + faker.name().lastName();
 		}
+		System.out.println("Antes de ordenar");
+		System.out.println(Arrays.toString(nombres));
 		
-		System.out.println("Números antes de ordenar:");
-		System.out.println(Arrays.toString(numeros));
+		Arrays.sort(nombres);
 		
-		Arrays.sort(numeros);
-
-		System.out.println("Números después de ordenar:");
-		System.out.println(Arrays.toString(numeros));
-
+		System.out.println("Después de ordenar");
+		System.out.println(Arrays.toString(nombres));
 	}
-
 }
