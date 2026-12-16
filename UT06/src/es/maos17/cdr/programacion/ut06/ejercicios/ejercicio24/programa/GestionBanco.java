@@ -28,7 +28,8 @@ public class GestionBanco {
 	
 	private static CuentaBancaria crearCuenta() {
 		
-		String iban = "ES01 0001 " + String.format("%02d %010d", rnd.nextInt(100), rnd.nextLong(10000000000L));
+		//String iban = "ES01 0001 " + String.format("%02d %010d", rnd.nextInt(100), rnd.nextLong(10000000000L));
+		String iban = faker.finance().iban("ES");
 		switch(rnd.nextInt(3)) {
 		case 0: // Cuenta ahorro
 			return new CuentaAhorro(iban, faker.name().fullName(), rnd.nextDouble(100D), rnd.nextDouble(10.0));
